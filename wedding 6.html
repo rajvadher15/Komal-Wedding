@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Royal Wedding Invitation - Ms.Komal & Mr.Hardik</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Great+Vibes&family=Marcellus&family=Poppins:wght@300;400;600&display=swap');
+
+        :root {
+            --royal-crimson: #580016;
+            --palace-red: #3A000E;
+            --gold-bright: #F9E7B9;
+            --gold-metallic: linear-gradient(135deg, #B8860B 0%, #E5A93B 25%, #FFF099 50%, #E5A93B 75%, #9A6B00 100%);
+            --gold-solid: #D4AF37;
+            --text-light: #FFFDF2;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Hide global browser scrollbar */
+        body, html {
+            font-family: 'Marcellus', serif;
+            background-color: var(--palace-red);
+            color: var(--text-light);
+            overflow: hidden; /* Lock root scrollbar entirely */
+            position: relative;
+            height: 100vh;
+            width: 100vw;
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+
+        body::-webkit-scrollbar, html::-webkit-scrollbar {
+            display: none; /* Chrome, Safari, and Opera */
+        }
+
+        /* Royal Brocade Background Pattern generated using CSS Gradients */
+        .royal-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -2;
+            background-color: var(--royal-crimson);
+            background-image: 
+                radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.15) 1px, transparent 2px),
+                radial-gradient(circle at 0 0, rgba(0,0,0,0.4) 20%, transparent 80%),
+                conic-gradient(from 0deg at 50% 50%, var(--palace-red) 25%, transparent 25% 50%, var(--palace-red) 50% 75%, transparent 75%);
+            background-size: 40px 40px, 100% 100%, 80px 80px;
+            opacity: 0.85;
+        }
+
+        /* Ambient Falling Shower */
+        #canvas-petals {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Audio Control Button */
+        .audio-wrapper {
+            position: fixed;
+            top: 25px; right: 25px;
+            z-index: 100;
+        }
+        .audio-btn {
+            background: var(--gold-metallic);
+            border: 2px solid var(--royal-crimson);
+            border-radius: 50%;
+            width: 50px; height: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            font-size: 20px;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        /* Page Container Stack */
+        .kankotri-deck {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Individual Royal Pages */
+        .palace-card-page {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            padding: 40px 20px;
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(0.9) translateY(50px);
+            transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+            z-index: 5;
+        }
+
+        .palace-card-page.active {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1) translateY(0);
+            z-index: 10;
+        }
+
+        /* Inner Content Border Framing */
+        .card-inner-frame {
+            background: linear-gradient(145deg, #4A0212, #2B0009);
+            border: 4px solid transparent;
+            border-image: var(--gold-metallic) 1;
+            border-radius: 4px;
+            padding: 40px 30px;
+            width: 100%; max-width: 700px;
+            max-height: 85vh;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.8), inset 0 0 20px rgba(214,175,55,0.2);
+            text-align: center;
+            position: relative;
+            overflow-y: auto;
+            -ms-overflow-style: none;  /* Hide layout frame scrollbars in IE/Edge */
+            scrollbar-width: none;  /* Hide layout frame scrollbars in Firefox */
+        }
+
+        /* Hide layout frame scrollbars in Chrome, Safari, Opera */
+        .card-inner-frame::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Decorative mandala design element */
+        .mandala-seal {
+            width: 75px; height: 75px;
+            margin: 0 auto 15px;
+            background: var(--gold-metallic);
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+        }
+
+        .spiritual-mantra {
+            font-family: 'Cinzel Decorative', serif;
+            color: var(--gold-solid);
+            background: var(--gold-metallic);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: clamp(12px, 2vw, 16px);
+            font-weight: 900;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px double var(--gold-solid);
+        }
+
+        /* Typography declarations */
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(3.5rem, 8vw, 5.5rem);
+            background: var(--gold-metallic);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+            margin: 10px 0;
+        }
+
+        h2 {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+            background: var(--gold-metallic);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        h3 {
+            font-family: 'Marcellus', serif;
+            color: var(--gold-bright);
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            letter-spacing: 2px;
+            margin: 15px 0;
+        }
+
+        .royal-subtitle {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: #CBB279;
+            font-weight: 600;
+        }
+
+        .highlight-name {
+            font-weight: 600;
+            font-size: 1.3rem;
+            color: var(--text-light);
+            margin: 4px 0;
+        }
+
+        /* Countdown Grid Container */
+        .countdown-container {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 25px 0;
+        }
+        .time-node {
+            background: var(--gold-metallic);
+            color: var(--palace-red);
+            font-weight: 900;
+            padding: 8px 12px;
+            border-radius: 6px;
+            min-width: 60px;
+        }
+        .time-node span {
+            display: block;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        /* Imperial Frame Box container block */
+        .royal-chamber-box {
+            background: rgba(255, 253, 242, 0.04);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 8px;
+            padding: 25px;
+            margin: 20px auto;
+            max-width: 500px;
+            max-height: 45vh;
+            overflow-y: auto;
+            -ms-overflow-style: none;  /* Hide nested chamber scrollbars */
+            scrollbar-width: none;
+        }
+        
+        .royal-chamber-box::-webkit-scrollbar {
+            display: none;
+        }
+
+        .poetry-font {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(0.5rem, 1.5vw, 1.5rem);
+            color: var(--gold-bright);
+            line-height: 1.4;
+            margin: 20px 0;
+        }
+
+        /* Imperial Deck Navigation Controls */
+        .navigation-dock {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 25px;
+        }
+
+        .nav-btn {
+            background: var(--gold-metallic);
+            color: var(--palace-red);
+            border: none;
+            padding: 10px 25px;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: transform 0.2s;
+        }
+        .nav-btn:hover { transform: scale(1.05); }
+
+        .royal-link {
+            display: inline-block;
+            margin-top: 15px;
+            border: 1px solid var(--gold-solid);
+            color: var(--gold-solid);
+            padding: 10px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .royal-link:hover {
+            background: var(--gold-metallic);
+            color: var(--palace-red);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="royal-bg"></div>
+    <canvas id="canvas-petals"></canvas>
+
+    <div class="audio-wrapper">
+        <button class="audio-btn" id="audioBtn" onclick="toggleAudio()">🪕</button>
+        <audio id="royalAudio" loop src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"></audio>
+    </div>
+
+    <div class="kankotri-deck">
+
+        <!-- PAGE 1: IMPERIAL COVER PROCLAMATION -->
+        <div class="palace-card-page active" id="p1">
+            <div class="card-inner-frame">
+                <div class="mandala-seal"></div>
+                <div class="spiritual-mantra">
+                    ॥ શ્રી ગણેશાય નમઃ ॥ શ્રી મોમાઈ માતાજી ॥ શ્રી શ્રીનાથજી ચરણ કમલેભ્યો નમઃ ॥
+                </div>
+                <p class="royal-subtitle">Marriage Proclamation</p>
+                <h1>Komal <br><span style="font-family:'Marcellus'; font-size:1.5rem; letter-spacing:5px;">WEDS</span><br>Hardik</h1>
+                
+                <p class="royal-subtitle" style="margin-top: 30px; color: var(--gold-solid);">Wedding Commencement In</p>
+                <div class="countdown-container" id="countdown">
+                    <div class="time-node" id="days">00<span>Days</span></div>
+                    <div class="time-node" id="hours">00<span>Hours</span></div>
+                    <div class="time-node" id="minutes">00<span>Mins</span></div>
+                    <div class="time-node" id="seconds">00<span>Secs</span></div>
+                </div>
+
+                <div class="navigation-dock">
+                    <button class="nav-btn" onclick="navigateToPage(2)">Open Kankotri ✉️</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 2: BRIDE & GROOM HOUSE ROLLS -->
+        <div class="palace-card-page" id="p2">
+            <div class="card-inner-frame">
+                <div class="mandala-seal"></div>
+                <h2>The Wedding Alliance</h2>
+                
+                <div class="royal-chamber-box">
+                    <p class="royal-subtitle">The Bride's Family</p>
+                    <h3>Ms. Komal</h3>
+                    <p style="color:#D4AF37; font-size:0.85rem; margin-bottom:5px;">Daughter of</p>
+                    <p class="highlight-name">Mr. Ketanbhai Maganbhai Vadher</p>
+                    <p class="highlight-name">& Mrs. Seetalben Ketanbhai Vadher</p>
+             <!--      <p style="margin-top:10px; font-size:0.85rem; border-top:1px dashed rgba(212,175,55,0.3); padding-top:8px; opacity:0.8;">-->
+             <!--             Brother: Mr. Raj Ketanbhai Vadher -->
+              <!--        </p>  -->
+                </div>
+
+                <div style="font-family:'Great Vibes'; font-size:2.5rem; color:var(--gold-solid); margin: 5px 0;">With</div>
+
+                <div class="royal-chamber-box">
+                    <p class="royal-subtitle">The Groom's Family</p>
+                    <h3>Mr. Hardik</h3>
+                    <p style="color:#D4AF37; font-size:0.85rem; margin-bottom:5px;">Son of</p>
+                    <p class="highlight-name">Mr. Narendrabhai Bhavanbhai Vala</p>
+                    <p class="highlight-name">& Mrs. Hinaben Narendrabhai Vala</p>
+                </div>
+
+                <div class="navigation-dock">
+                    <button class="nav-btn" onclick="navigateToPage(1)">Back</button>
+                    <button class="nav-btn" onclick="navigateToPage(3)">Next</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 3: EVENT 1 - SANJI SANDHYA -->
+        <div class="palace-card-page" id="p3">
+            <div class="card-inner-frame">
+                <p class="royal-subtitle">Inaugural Event</p>
+                <h2>Sanji Sandhya</h2>
+                
+                <div class="royal-chamber-box" style="margin-top:40px;">
+                    <div style="font-size:3.5rem; margin-bottom:15px;">🎶</div>
+                    <p class="royal-subtitle" style="color:var(--gold-solid);">Date & Auspicious Era</p>
+                    <h3>Wednesday, 27th January 2027</h3>
+                    <p style="font-size:1.2rem; margin-top:15px; font-weight:600; border-top:1px solid rgba(212,175,55,0.2); padding-top:15px;">
+                        ⏱️ Timing: Evening Celebrations
+                    </p>
+                    <p style="font-size:0.9rem; opacity:0.8; margin-top:10px; font-style:italic;">
+                        Join us for an evening of musical celebration and traditional beats.
+                    </p>
+                </div>
+
+                <div class="navigation-dock">
+                    <button class="nav-btn" onclick="navigateToPage(2)">Back</button>
+                    <button class="nav-btn" onclick="navigateToPage(4)">Next</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 4: EVENT 2 & 3 - MANDAP MUHRAT & LUNCH -->
+        <div class="palace-card-page" id="p4">
+            <div class="card-inner-frame">
+                <p class="royal-subtitle">Pre-Wedding Auspices</p>
+                <h2>Ritual Festivities</h2>
+                
+                <div class="royal-chamber-box">
+                    <h3 style="color:var(--gold-solid);">🌱 Mandap Muhrat</h3>
+                    <p class="highlight-name" style="font-size:1.1rem;">Thursday, 28th January 2027</p>
+                    <p class="royal-subtitle" style="font-size:0.75rem; color:#FFF; margin-top:5px;">⏱️ Morning at 09:00 AM</p>
+                </div>
+
+                <div style="font-family:'Great Vibes'; font-size:2rem; color:var(--gold-solid); margin:10px 0;">followed by</div>
+
+                <div class="royal-chamber-box">
+                    <h3 style="color:var(--gold-solid);">🍽️ Pre-Wedding Lunch</h3>
+                    <p class="highlight-name" style="font-size:1.1rem;">Thursday, 28th January 2027</p>
+                    <p class="royal-subtitle" style="font-size:0.75rem; color:#FFF; margin-top:5px;">⏱️ Afternoon at 12:00 PM</p>
+                </div>
+
+                <div class="navigation-dock">
+                    <button class="nav-btn" onclick="navigateToPage(3)">Back</button>
+                    <button class="nav-btn" onclick="navigateToPage(5)">Next</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 5: MOSALU / RUDA MAMERA -->
+        <div class="palace-card-page" id="p5">
+            <div class="card-inner-frame">
+                <div class="mandala-seal"></div>
+                <h2>Ruda Mamera</h2>
+                <p class="royal-subtitle" style="margin-bottom:15px;">Maternal Uncle's Blessings & Offerings</p>
+                
+                <div class="royal-chamber-box" style="text-align:left; padding:20px 30px;">
+                    <p style="margin-bottom:12px; font-size:1.1rem;">
+                        <strong>Vallabhabhai Premjibhai Jagani</strong> <br>
+                        <span style="font-size:0.9rem; color:var(--gold-solid);">- Kanchanben Vallabhbhai Jagani</span>
+                    </p>
+                    <p style="margin-bottom:12px; font-size:1.1rem; border-top:1px solid rgba(212,175,55,0.15); padding-top:10px;">
+                        <strong>Bhartiben Amrutlal Mathodiya</strong> <br>
+                    </p>
+                    <p style="margin-bottom:12px; font-size:1.1rem; border-top:1px solid rgba(212,175,55,0.15); padding-top:10px;">
+                        <strong>Kiraben Sankarlal Patel</strong>
+                    </p>
+                    <p style="font-size:1.1rem; border-top:1px solid rgba(212,175,55,0.15); padding-top:10px;">
+                        <strong>Lataben Bharatlal Kodiya</strong>
+                    </p>
+                </div>
+
+                <div class="navigation-dock">
+                    <button class="nav-btn" onclick="navigateToPage(4)">Back</button>
+                    <button class="nav-btn" onclick="navigateToPage(6)">Next</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- NEW PAGE 6: HALDI RASAM -->
+        <div class="palace-card-page" id="p6">
+            <div class="card-inner-frame">
+                <p class="royal-subtitle">Auspicious Turmeric Ceremony</p>
+                <h2>Haldi Rasam</h2>
+                
+                <div class="royal-chamber-box" style="margin-top:30px; border-color:#FFC107; background:rgba(255,193,7,0.06);">
+                    <div style="font-size:3.5rem; margin-bottom:10px;">✨💛✨</div>
+                    <h3>Thursday Afternoon</h3>
+                    <p class="highlight-name" style="color:var(--gold-solid); font-size:1.5rem; margin:10px 0;">28th January 2027</p>
+                    <p style="font-size:1.3rem; font-weight:600; margin-top:10px;">⏱️ Afternoon at 04:00 PM</p>
+                    <p style="font-size:0.85rem; opacity:0.8; margin-top:10px; font-style:italic;">
+                        Join us to smear the beautiful couple with love, blessings, and auspicious turmeric paste.
+                    </p>
+                </div>
+
+                <div class="navigation-dock">
+                    <button class="nav-btn" onclick="navigateToPage(5)">Back</button>
+                    <button class="nav-btn" onclick="navigateToPage(7)">Next</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 7: EVENT 4 - RASOTSAV -->
+        <div class="palace-card-page" id="p7">
+            <div class="card-inner-frame">
+                <p class="royal-subtitle">Traditional Garba Night</p>
+                <h2>Rasotsav</h2>
+                
+                <div class="royal-chamber-box" style="margin-top:30px; border-color:var(--gold-solid); background:rgba(212,175,55,0.06);">
+                    <div style="font-size:3.5rem; margin-bottom:10px;">💃🕺</div>
+                    <h3>Thursday Evening</h3>
+                    <p class="highlight-name" style="color:var(--gold-solid); font-size:1.5rem; margin:10px 0;">28th January 2027</p>
+                    <p style="font-size:1.3rem; font-weight:600; margin-top:10px;">⏱️ Night at 09:00 PM</p>
+                    <p style="font-size:0.85rem; opacity:0.8; margin-top:10px; font-style:italic;">
+                        Put on your dancing shoes and swirl to traditional Garba rhythms.
+                    </p>
+                </div>
+
+                <div class="navigation-dock">
+                    <button class="nav-btn" onclick="navigateToPage(6)">Back</button>
+                    <button class="nav-btn" onclick="navigateToPage(8)">The Wedding Day 👑</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 8: EVENT 5 - THE WEDDING DAY MUHURATS -->
+        <div class="palace-card-page" id="p8">
+            <div class="card-inner-frame" style="border-width:6px; background:linear-gradient(145deg, #580016, #2B0009);">
+                <div class="mandala-seal"></div>
+                <p class="royal-subtitle" style="color:var(--gold-bright); font-weight:900;">The Main Auspicious Occasion</p>
+                <h2 style="font-size:2.6rem;">The Wedding Day</h2>
+                <h3 style="background:var(--gold-metallic); -webkit-background-clip:text; -webkit-text-fill-color:transparent; font-weight:900; margin-bottom:20px;">
+                    Friday, 29th January 2027
+                </h3>
+
+                <div class="royal-chamber-box" style="padding:15px; margin-bottom:10px;">
+                    <p class="royal-subtitle" style="color:var(--gold-solid);">🎺 Jaan Agman</p>
+                    <p class="highlight-name">Morning at 08:00 AM</p>
+                </div>
+
+                <div class="royal-chamber-box" style="padding:15px; margin-bottom:10px; border-color:var(--gold-solid);">
+                    <p class="royal-subtitle" style="color:var(--gold-solid);">🤝 Hastmelap (Vedic Nuptials)</p>
+                    <p class="highlight-name" style="font-size:1.4rem; color:var(--gold-bright);">Morning at 11:00 AM</p>
+                </div>
+
+                <div class="royal-chamber-box" style="padding:15px; margin-bottom:15px;">
+                    <p class="royal-subtitle" style="color:var(--gold-solid);">🍲 Wedding Feast</p>
+                    <p class="highlight-name">Afternoon at 12:00 PM onwards</p>
+                </div>
+
+                <div class="navigation-dock">
+                    <button class="nav-btn" onclick="navigateToPage(7)">Back</button>
+                    <button class="nav-btn" onclick="navigateToPage(9)">Next</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 9: VENUE LOCATION -->
+        <div class="palace-card-page" id="p9">
+            <div class="card-inner-frame">
+                <div class="mandala-seal"></div>
+                <h2>The Palace Pavilion</h2>
+                <p class="royal-subtitle">Venue Address</p>
+                
+                <div class="royal-chamber-box" style="margin-top:30px;">
+                    <div style="font-size:3rem; margin-bottom:10px;">📍</div>
+                    <h3 style="color:var(--gold-solid); margin-top:0;">Shree Mochi Samaj Vadi</h3>
+                    <p style="font-size:1.1rem; opacity:0.9;">Behind the Petrol Pump,</p>
+                    <p style="font-size:1.1rem; opacity:0.9;">Nangnath Chowk, Upleta</p>
+                    
+                    <a href="https://maps.google.com" target="_blank" class="royal-link">🗺️ Open GPS Satellite Maps</a>
+                </div>
+
+                <div class="navigation-dock">
+                    <button class="nav-btn" onclick="navigateToPage(8)">Back</button>
+                    <button class="nav-btn" onclick="navigateToPage(10)">Next</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 10: BRIDAL POETRY & INVITEE CORDALS -->
+        <div class="palace-card-page" id="p10">
+            <div class="card-inner-frame">
+                <div class="mandala-seal"></div>
+                <h2>Poetry</h2>
+                
+                <div class="poetry-font">
+                    "મારા સપનાઓને પાંખ આપી ઉડતા શીખવ્યું,<br>
+                    મારા દરેક ડર સામે હસતા શીખવ્યું।<br>
+                    મમ્મી-પપ્પા, તમે માત્ર જન્મ જ નથી આપ્યો,<br>
+                    પણ જીવન જીવવાનો સાચો અર્થ પણ સમજાવ્યો।<br>
+                    કરીયાવરમાં સંસ્કાર, શિક્ષણ અને આત્મવિશ્વાસની મૂડી આપી,<br>
+                    જે મારી જીવનભરની સૌથી અમૂલ્ય સંપત્તિ બની.<br>
+		    ભાઈએ મિત્ર બની દરેક પગલે સાથ નિભાવ્યો,<br>
+		    મારી ખુશીમાં હસ્યો અને દુઃખમાં પણ હાથ પકડાવ્યો।<br>
+	            આજે નવા જીવનની સફર શરૂ કરું છું,<br>
+		    પણ મારી દરેક ઓળખમાં તમારો જ અંશ છે।<br>
+		    તમારા પ્રેમ, વિશ્વાસ અને આશીર્વાદ સાથે,<br>
+	            હું મારા જીવનના નવા અધ્યાયમાં પ્રવેશું છું...<br>
+		    દીકરીથી વહુ બનવાની આ સફરમાં,<br>
+	            તમારા સંસ્કાર જ મારી સૌથી મોટી ઓળખ રહેશે." ❤️<br>
+                </div>
+
+                <div style="margin-top:25px; border-top:1px double var(--gold-solid); padding-top:20px;">
+                    <p class="royal-subtitle">Cordially Invited By</p>
+                    <h3 style="font-family:'Great Vibes'; font-size:2.2rem; margin:5px 0;">Vadher Families</h3>
+                    <p style="font-weight:bold; color:var(--gold-solid); letter-spacing:2px; font-size:0.85rem; margin-top:10px;">
+                        🙏 WE AWAIT YOUR PRESENCE 🙏
+                    </p>
+                </div>
+
+                <div class="navigation-dock">
+                    <button class="nav-btn" onclick="navigateToPage(9)">Back</button>
+                    <button class="nav-btn" onclick="navigateToPage(1)">Restart 🏠</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        /* 1. DYNAMIC STEPWISE SLIDE-DECK NAVIGATION LOGIC */
+        function navigateToPage(pageIndex) {
+            const activePage = document.querySelector('.palace-card-page.active');
+            if (activePage) {
+                activePage.classList.remove('active');
+            }
+            
+            const targetPage = document.getElementById('p' + pageIndex);
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+        }
+
+        /* 2. AUTOMATIC DIGITAL COUNTDOWN TIMER */
+        const targetWeddingDate = new Date("Jan 29, 2027 08:00:00").getTime();
+        
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const difference = targetWeddingDate - now;
+
+            if (difference > 0) {
+                const d = Math.floor(difference / (1000 * 60 * 60 * 24));
+                const h = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const m = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+                const s = Math.floor((difference % (1000 * 60)) / 1000);
+
+                document.getElementById('days').innerHTML = d + "<span>Days</span>";
+                document.getElementById('hours').innerHTML = h + "<span>Hours</span>";
+                document.getElementById('minutes').innerHTML = m + "<span>Mins</span>";
+                document.getElementById('seconds').innerHTML = s + "<span>Secs</span>";
+            }
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        /* 3. SHIMMERING GOLD FOIL PARTICLE ANIMATOR */
+        const canvas = document.getElementById('canvas-petals');
+        const ctx = canvas.getContext('2d');
+        let w = canvas.width = window.innerWidth;
+        let h = canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            w = canvas.width = window.innerWidth;
+            h = canvas.height = window.innerHeight;
+        });
+
+        const goldParticles = Array.from({ length: 35 }, () => ({
+            x: Math.random() * w,
+            y: Math.random() * h - h,
+            size: Math.random() * 5 + 3,
+            speedY: Math.random() * 1.0 + 0.5,
+            speedX: Math.random() * 0.6 - 0.3,
+            rotation: Math.random() * 360,
+            rotSpeed: Math.random() * 2 - 1,
+            color: ['#D4AF37', '#F9E7B9', '#B8860B'][Math.floor(Math.random() * 3)]
+        }));
+
+        function drawParticles() {
+            ctx.clearRect(0, 0, w, h);
+            goldParticles.forEach(p => {
+                p.y += p.speedY; p.x += p.speedX; p.rotation += p.rotSpeed;
+                if (p.y > h) { p.y = -10; p.x = Math.random() * w; }
+                
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rotation * Math.PI / 180);
+                ctx.fillStyle = p.color;
+                ctx.globalAlpha = 0.5;
+                ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size);
+                ctx.restore();
+            });
+            requestAnimationFrame(drawParticles);
+        }
+        drawParticles();
+
+        /* 4. AUDIO MANAGEMENT LOGIC */
+        function toggleAudio() {
+            const music = document.getElementById('royalAudio');
+            const btn = document.getElementById('audioBtn');
+            if (music.paused) {
+                music.play().catch(() => {});
+                btn.innerText = "🎵";
+            } else {
+                music.pause();
+                btn.innerText = "🪕";
+            }
+        }
+    </script>
+</body>
+</html>
